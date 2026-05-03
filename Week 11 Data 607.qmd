@@ -1,0 +1,35 @@
+---
+title: "ZocDoc Recommender System"
+author: "Ciara Bonnett"
+format: html
+editor: visual
+---
+
+```{r}
+# Load necessary libraries
+library(tidyverse)
+library(knitr)
+
+# 1. Create a mock dataset of Providers
+# This simulates the data Zocdoc would have in their database
+providers <- tibble(
+  provider_name = c("Dr. Smith", "Dr. Jones", "Dr. Taylor", "Dr. Brown", "Dr. Wilson"),
+  specialty = c("Pediatrics", "Dentist", "Pediatrics", "Therapy", "Pediatrics"),
+  insurance_accepted = c("Medicaid (NY)", "Cigna", "Medicaid (NY)", "Blue Cross", "Aetna"),
+  rating = c(4.8, 4.2, 4.9, 4.5, 4.0),
+  distance_miles = c(1.2, 3.5, 0.5, 2.1, 5.0)
+)
+
+# 2. Simulate a User Query
+# Target: Foster care youth needing a Pediatrician with  NY Medicaid coverage
+user_insurance <- "Medicaid (NY)"
+user_specialty <- "Pediatrics"
+
+# 3. The Recommendation Logic (Filtering + Sorting)
+recommendations <- providers %>%
+  filter(specialty == user_specialty, insurance_accepted == user_insurance) %>%
+  arrange(distance_miles, desc(rating))
+
+# Display the top "Matches"
+kable(recommendations, caption = "Zocdoc Simulated Recommendations for Medicaid Patient")
+```
